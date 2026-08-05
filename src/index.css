@@ -1,1 +1,6 @@
 @import "tailwindcss";
+@layer base {
+  body {
+    @apply bg-[#fcfaf6] text-[black] min-h-screen;
+  }
+}
