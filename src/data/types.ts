@@ -1,22 +1,22 @@
 export interface Post {
   id: string;
-  Title: string;
-  Content: string;
+  title: string;
+  content: string;
   createdAt: Date;
   updatedAt: Date;
   author: string;
   category: string;
   tags: string[];
-  Status: "draft" | "published" ;
+  status: "draft" | "published" ;
   isArchived?: boolean;
   isDeleted?: boolean;
   views: number;
   image: string;
 }
-export interface user {
+export interface User {
   id: string;
-  Name: string;
-  Email: string;
+  name: string;
+  email: string;
   createdAt: Date;
   description: string;
   type: string;

@@ -7,7 +7,7 @@ import Search from "./routes/Search";
 import Home from "./routes/Home";
 import Login from "./routes/auth/login";
 import Signin from "./routes/auth/signup";
-import RootLayout, { authMiddleware, PostLoaders } from "./routes/RootLayout";
+import RootLayout, { authMiddleware, initialLoader } from "./routes/RootLayout";
 import Error from "./routes/Error";
 import About from "./routes/About";
 
@@ -15,14 +15,14 @@ const router = createBrowserRouter(
   [
     {
       path: "/",
-      loader: PostLoaders,
+      loader: initialLoader,
       middleware: [authMiddleware],
       element: <RootLayout />,
       errorElement: <Error />,
       children: [
         {
           index: true,
-          element: <Home />,
+          element: <Home  />,
         },
         {
           path: "category",

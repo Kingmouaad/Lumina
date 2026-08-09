@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { NavLink } from "react-router";
+import { logout } from "../../data/auth";
 
 export function UserMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -19,7 +20,7 @@ export function UserMenu() {
         <div className="absolute right-0 top-12 w-64 rounded-xl bg-white shadow-lg">
           {/* User information */}
           <div className="border-b p-4">
-            <p className="font-semibold">Del Nakamura</p>
+            <p className="font-semibold">user.name</p>
             <p className="text-sm text-gray-500">@del · Living Well</p>
           </div>
 
@@ -46,7 +47,10 @@ export function UserMenu() {
               Write a story
             </NavLink>
 
-            <button className="w-full px-3 py-2 text-left text-red-500">
+            <button
+              onClick={() => logout()}
+              className="w-full px-3 py-2 text-left text-red-500"
+            >
               Sign out
             </button>
           </nav>

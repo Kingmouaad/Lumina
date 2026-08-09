@@ -2,6 +2,7 @@ import { NavLink } from "react-router";
 import type { User } from "@supabase/supabase-js";
 import Input from "./Input";
 import { UserMenu } from "./UserMneu";
+import { PinIcon } from "lucide-react";
 
 const links = [
   { to: "/", label: "Home" },
@@ -30,7 +31,14 @@ const Header = ({ user }: { user: User | null }) => {
       </div>
       <div>
         {user ? (
-          <UserMenu />
+          <>
+            <PinIcon />
+
+            <button className="ticker-wider bg-[#dfa360] rounded-3">
+              Write
+            </button>
+            <UserMenu />
+          </>
         ) : (
           <NavLink to="/login" className="text-gray-500">
             Login
