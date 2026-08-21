@@ -17,7 +17,14 @@ export const FeaturedCard = ({ post }: { post: Post }) => {
     >
       <div className="md:w-[45%] bg-gray-100 flex items-center justify-center min-h-[300px] md:min-h-[400px] overflow-hidden">
         {post.image ? (
-          <img src={post.image} alt={title} className="object-cover w-full h-full transition-transform duration-500 ease-out group-hover:scale-110" />
+          <img
+            src={post.image}
+            alt={title}
+            onError={(e) => {
+              e.currentTarget.src = "/images/algerian_food_featured.jpg";
+            }}
+            className="object-cover w-full h-full transition-transform duration-500 ease-out group-hover:scale-110"
+          />
         ) : (
           <div className="flex flex-col items-center justify-center text-gray-400">
             <svg className="w-10 h-10 mb-2 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

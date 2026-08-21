@@ -334,6 +334,9 @@ const PostPage = () => {
               <img
                 src={post.image}
                 alt={post.title}
+                onError={(e) => {
+                  e.currentTarget.src = "/images/ramadan_fasting_iftar.jpg";
+                }}
                 className="w-full h-full object-cover"
               />
             ) : (

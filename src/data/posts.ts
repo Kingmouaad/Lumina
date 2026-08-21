@@ -2,27 +2,75 @@ import { supabase } from "../lib/supabase/supabase.client";
 import type { Post } from "./types";
 import { mapSnakeToCamel } from "../lib/mapper";
 
+export const DEFAULT_POST_IMAGES: Record<string, string> = {
+  "fasting-in-ramadan": "/images/ramadan_fasting_iftar.jpg",
+  "alchemy-of-algerian-gastronomy": "/images/algerian_food_featured.jpg",
+  "makroudh-orange-blossom-and-mint": "/images/algerian_makroudh_pastry.jpg",
+  "surah-ad-duha-and-divine-reassurance": "/images/quran_tafsir_ad_duha.jpg",
+  "miracles-of-the-messenger-isra-and-moon": "/images/prophet_miracles_crescent.jpg",
+};
+
+export function resolvePostImage(item: any): string | undefined {
+  if (!item) return undefined;
+  const title = (item.title || "").toLowerCase();
+  const slug = (item.slug || "").toLowerCase();
+
+  if (title.includes("fasting") || slug.includes("fasting")) {
+    return "/images/ramadan_fasting_iftar.jpg";
+  }
+  if (title.includes("algerian gastronomy") || title.includes("couscous") || slug.includes("algerian-gastronomy")) {
+    return "/images/algerian_food_featured.jpg";
+  }
+  if (title.includes("makroudh") || slug.includes("makroudh")) {
+    return "/images/algerian_makroudh_pastry.jpg";
+  }
+  if (title.includes("ad-duha") || title.includes("tafsir") || slug.includes("ad-duha")) {
+    return "/images/quran_tafsir_ad_duha.jpg";
+  }
+  if (title.includes("miracles of the messenger") || slug.includes("miracles")) {
+    return "/images/prophet_miracles_crescent.jpg";
+  }
+  if (item.image && item.image.trim().length > 0) {
+    return item.image;
+  }
+  return undefined;
+}
+
 export async function getFeaturedPost(): Promise<Post> {
   const { data, error } = await supabase().from("posts").select("*").order("views", { ascending: false }).limit(1).single();
   if (error) throw error;
-  return mapSnakeToCamel(data) as Post;
+  const mapped = mapSnakeToCamel(data) as Post;
+  return {
+    ...mapped,
+    image: resolvePostImage(mapped) || mapped.image,
+  };
 } 
 
 export async function getHomePosts(): Promise<Post[]> {
   const featuredPost = await getFeaturedPost();
   const { data, error } = await supabase().from("posts").select("*").neq("id", featuredPost.id).order("created_at", {ascending: true}).limit(9);
   if (error) throw error;
-  return data.map((item: any) => mapSnakeToCamel(item)) as Post[];
+  return data.map((item: any) => {
+    const mapped = mapSnakeToCamel(item) as Post;
+    return {
+      ...mapped,
+      image: resolvePostImage(mapped) || mapped.image,
+    };
+  });
 }
+
 export async function getPosts(): Promise<Post[]> {
   const { data, error } = await supabase().from("posts").select("*, categories(name)");
   if (error) throw error;
-  return data.map((item: any) => ({
-    ...mapSnakeToCamel(item),
-    category: item.categories?.name || "Article",
-  })) as Post[];
+  return data.map((item: any) => {
+    const mapped = mapSnakeToCamel(item) as Post;
+    return {
+      ...mapped,
+      category: item.categories?.name || "Article",
+      image: resolvePostImage(mapped) || mapped.image,
+    };
+  });
 }
-
 
 export async function getPostById(id: string): Promise<Post | null> {
   const { data, error } = await supabase()
@@ -37,9 +85,11 @@ export async function getPostById(id: string): Promise<Post | null> {
   }
   if (!data) return null;
 
+  const mapped = mapSnakeToCamel(data) as Post;
   return {
-    ...mapSnakeToCamel(data),
+    ...mapped,
     category: data.categories?.name || "Article",
+    image: resolvePostImage(mapped) || mapped.image,
   } as Post;
 }
 

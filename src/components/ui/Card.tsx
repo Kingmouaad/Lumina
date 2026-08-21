@@ -27,7 +27,14 @@ export const Card = ({ post }: { post: Post }) => {
     >
       <div className="bg-gray-100 flex items-center justify-center h-48 md:h-[220px] overflow-hidden">
         {post.image ? (
-          <img src={post.image} alt={title} className="object-cover w-full h-full transition-transform duration-500 ease-out group-hover:scale-110" />
+          <img
+            src={post.image}
+            alt={title}
+            onError={(e) => {
+              e.currentTarget.src = "/images/ramadan_fasting_iftar.jpg";
+            }}
+            className="object-cover w-full h-full transition-transform duration-500 ease-out group-hover:scale-110"
+          />
         ) : (
           <div className="flex flex-col items-center justify-center text-gray-400">
             <svg className="w-8 h-8 mb-2 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
