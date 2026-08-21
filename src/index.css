@@ -4,3 +4,25 @@
     @apply bg-[#fcfaf6] text-[black] min-h-screen;
   }
 }
+
+/* Skeleton shimmer sweep animation */
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #f0ede8 25%,
+    #faf7f2 37%,
+    #f0ede8 63%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
