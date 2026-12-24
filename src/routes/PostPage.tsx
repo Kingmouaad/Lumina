@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { use, useState, useEffect, useRef } from "react";
 import { useParams, useRouteLoaderData, Link, useNavigate } from "react-router";
 import type { Post, Comment } from "../data/types";
 import type { User } from "@supabase/supabase-js";
@@ -20,12 +20,12 @@ const PostPage = () => {
 
   // Access all posts and the current user from the root route's loader
   const rootData = useRouteLoaderData("root") as {
-    posts?: Post[];
-    user?: User | null;
-  } | undefined;
+    posts: Promise<Post[]>;
+    user: User | null;
+  };
 
-  const posts = rootData?.posts || [];
-  const initialUser = rootData?.user || null;
+  const posts = use(rootData.posts);
+  const initialUser = rootData.user;
 
   // Local state for user, views, and likes
   const [currentUser, setCurrentUser] = useState<User | null>(initialUser);
@@ -277,7 +277,7 @@ const PostPage = () => {
           {/* Author bar */}
           <div className="flex items-center justify-between border-y border-gray-200 py-4 mb-10">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-full bg-[#825bc5] flex items-center justify-center text-white text-sm font-bold tracking-wider">
+              <div className="w-11 h-11 shrink-0 rounded-full bg-[#825bc5] flex items-center justify-center text-white text-sm font-bold tracking-wider">
                 {authorInitials}
               </div>
               <div>

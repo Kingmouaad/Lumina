@@ -6,7 +6,7 @@ export default function Input() {
   const [searchParams] = useSearchParams();
 
   return (
-    <Form action="/Search" method="get" className="flex items-center gap-2 bg-[#f8f5f0] p-2 rounded-md w-full max-w-xs">
+    <Form action="/Search" method="get" className="flex items-center gap-2 bg-[#f8f5f0] p-2 rounded-md flex-1 min-w-0 order-3 md:order-none md:max-w-xs">
       <SearchIcon size={15} className="text-gray-500" />
       <input
         type="text"

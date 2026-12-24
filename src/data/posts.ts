@@ -37,23 +37,26 @@ export function resolvePostImage(item: any): string | undefined {
 }
 
 export async function getFeaturedPost(): Promise<Post> {
-  const { data, error } = await supabase().from("posts").select("*").order("views", { ascending: false }).limit(1).single();
+  const { data, error } = await supabase().from("posts").select("*, categories(name)").order("views", { ascending: false }).limit(1).single();
   if (error) throw error;
   const mapped = mapSnakeToCamel(data) as Post;
   return {
     ...mapped,
+    category: data.categories?.name || "Article",
     image: resolvePostImage(mapped) || mapped.image,
   };
 } 
 
+// One more than the 9 shown: the caller drops the featured post, so this query
+// does not have to wait for it.
 export async function getHomePosts(): Promise<Post[]> {
-  const featuredPost = await getFeaturedPost();
-  const { data, error } = await supabase().from("posts").select("*").neq("id", featuredPost.id).order("created_at", {ascending: true}).limit(9);
+  const { data, error } = await supabase().from("posts").select("*, categories(name)").order("created_at", {ascending: true}).limit(10);
   if (error) throw error;
   return data.map((item: any) => {
     const mapped = mapSnakeToCamel(item) as Post;
     return {
       ...mapped,
+      category: item.categories?.name || "Article",
       image: resolvePostImage(mapped) || mapped.image,
     };
   });

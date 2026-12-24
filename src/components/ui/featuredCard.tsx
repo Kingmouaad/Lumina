@@ -5,8 +5,8 @@ export const FeaturedCard = ({ post }: { post: Post }) => {
   const navigate = useNavigate();
 
   // Use fallbacks in case the db is completely empty/mocking
-  const authorInitials = post.author ? post.author.substring(0, 2).toUpperCase() : "SO";
-  const authorName = post.author || "Sana Okafor";
+  const authorInitials = post.author ? post.author.substring(0, 2).toUpperCase() : "LU";
+  const authorName = post.author || "Lumina Writer";
   const title = post.title || "The quiet luxury of doing one thing at a time";
   const contentPreview = post.content || "We optimized our way into busyness. Here is a gentler case for single-tasking, margins, and the underrated art of paying attention.";
   
@@ -15,7 +15,7 @@ export const FeaturedCard = ({ post }: { post: Post }) => {
       onClick={() => navigate(`/post/${post.id}`)}
       className="group flex flex-col md:flex-row overflow-hidden rounded-2xl border border-gray-200 bg-white hover:shadow-lg transition-all duration-300 cursor-pointer"
     >
-      <div className="md:w-[45%] bg-gray-100 flex items-center justify-center min-h-[300px] md:min-h-[400px] overflow-hidden">
+      <div className="relative md:w-[45%] bg-gray-100 flex items-center justify-center min-h-[300px] md:min-h-[400px] overflow-hidden">
         {post.image ? (
           <img
             src={post.image}
@@ -23,7 +23,7 @@ export const FeaturedCard = ({ post }: { post: Post }) => {
             onError={(e) => {
               e.currentTarget.src = "/images/algerian_food_featured.jpg";
             }}
-            className="object-cover w-full h-full transition-transform duration-500 ease-out group-hover:scale-110"
+            className="absolute inset-0 object-cover w-full h-full transition-transform duration-500 ease-out group-hover:scale-110"
           />
         ) : (
           <div className="flex flex-col items-center justify-center text-gray-400">

@@ -10,7 +10,10 @@ export async function PagePostsloader() {
       getFeaturedPost(),
       getHomePosts(),
     ]);
-    return { featured, latest };
+    return {
+      featured,
+      latest: latest.filter((post) => post.id !== featured.id).slice(0, 9),
+    };
   } catch (error) {
     console.error("Failed to load posts", error);
     return { featured: null, latest: [] };

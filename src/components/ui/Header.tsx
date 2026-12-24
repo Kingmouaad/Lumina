@@ -13,15 +13,17 @@ const links = [
 const Header = ({ user }: { user: User | null }) => {
   return (
     <header className="sticky top-0 z-50 w-full bg-[#fdfbf9]/85 backdrop-blur-md border-b border-[#ece7e1]/80 transition-all">
-      <nav className="flex justify-between items-center gap-8 h-[76px] px-[20%]">
+      <nav className="flex flex-wrap md:flex-nowrap justify-between items-center gap-x-4 gap-y-1.5 md:gap-8 py-3 md:py-0 md:h-[76px] px-5 lg:px-[20%]">
         <NavLink to="/" className="flex items-center gap-3 group">
           <span className="h-4 w-4 rounded-full bg-[#d9a05b] group-hover:scale-110 transition-transform" />
           <span className="text-2xl font-bold tracking-wide font-serif text-[#1e1711]">
             Lumina
           </span>
         </NavLink>
+        {/* Below md: search and links go on a second row */}
+        <div className="order-2 basis-full md:hidden" />
         <Input />
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-4 md:gap-6 order-4 md:order-none">
           {links.map(({ to, label }) => (
             <NavLink
               key={to}
@@ -36,7 +38,7 @@ const Header = ({ user }: { user: User | null }) => {
             </NavLink>
           ))}
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 order-1 md:order-none">
           {user ? (
             <>
               <NavLink

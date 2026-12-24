@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { use, useState, useMemo } from "react";
 import {
   Link,
   useNavigate,
@@ -21,12 +21,13 @@ type TabType = "all" | "published" | "draft";
 export default function Dashboard() {
   const navigate = useNavigate();
   const revalidator = useRevalidator();
-  const rootData = useRouteLoaderData("root") as
-    | { posts: Post[]; user: User | null }
-    | undefined;
+  const rootData = useRouteLoaderData("root") as {
+    posts: Promise<Post[]>;
+    user: User | null;
+  };
 
-  const posts = rootData?.posts || [];
-  const user = rootData?.user || null;
+  const posts = use(rootData.posts);
+  const user = rootData.user;
 
   const [activeTab, setActiveTab] = useState<TabType>("all");
   const [loadingActionId, setLoadingActionId] = useState<string | null>(null);

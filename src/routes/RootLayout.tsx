@@ -1,3 +1,4 @@
+import { Suspense, type ReactNode } from "react";
 import Header from "../components/ui/Header";
 import Footer from "../components/ui/Footer";
 import { CardSkeleton } from "../components/ui/CardSkeleton";
@@ -5,19 +6,21 @@ import { FeaturedCardSkeleton } from "../components/ui/FeaturedCardSkeleton";
 import {
   Outlet,
   useLoaderData,
+  useLocation,
   useNavigation,
   type LoaderFunctionArgs,
   type MiddlewareFunction,
 } from "react-router";
+import type { User } from "@supabase/supabase-js";
 import { getUser } from "../data/auth";
 import { getPosts } from "../data/posts";
-import type { Post } from "../data/types";
 import { userContext } from "../lib/user-context";
 
 export async function initialLoader({ context }: LoaderFunctionArgs) {
-
   return {
-    posts: (await getPosts()) as Post[],
+    // Not awaited on purpose: pages that need the posts read them with use(),
+    // so the layout never waits for this query.
+    posts: getPosts(),
     user: context.get(userContext),
   };
 }
@@ -76,27 +79,46 @@ function CardGridSkeleton() {
   );
 }
 
-export default function RootLayout() {
-  const { user } = useLoaderData<typeof initialLoader>();
-  const navigation = useNavigation();
+function PageSkeleton({ pathname }: { pathname: string }) {
+  return pathname === "/" ? <HomeSkeleton /> : <CardGridSkeleton />;
+}
 
-  const isLoading = navigation.state === "loading";
-
-  // Pick the right skeleton based on the destination route
-  const targetPath = navigation.location?.pathname || "/";
-  const isHomeRoute = targetPath === "/";
-
+function Shell({ user, children }: { user: User | null; children: ReactNode }) {
   return (
     <>
       <Header user={user} />
-      <main className="px-[20%] py-[30px]">
-        {isLoading
-          ? (isHomeRoute ? <HomeSkeleton /> : <CardGridSkeleton />)
-          : <Outlet />
-        }
-      </main>
+      <main className="px-5 lg:px-[20%] py-[30px]">{children}</main>
       <Footer />
     </>
+  );
+}
+
+/** Shown on a first visit while the matched route loaders are still running */
+export function RootFallback() {
+  const { pathname } = useLocation();
+  return (
+    <Shell user={null}>
+      <PageSkeleton pathname={pathname} />
+    </Shell>
+  );
+}
+
+export default function RootLayout() {
+  const { user } = useLoaderData<typeof initialLoader>();
+  const navigation = useNavigation();
+  const { pathname } = useLocation();
+
+  return (
+    <Shell user={user}>
+      {navigation.state === "loading" ? (
+        <PageSkeleton pathname={navigation.location.pathname} />
+      ) : (
+        // key: a new page shows its skeleton instead of keeping the old page up
+        <Suspense key={pathname} fallback={<PageSkeleton pathname={pathname} />}>
+          <Outlet />
+        </Suspense>
+      )}
+    </Shell>
   );
 }
 

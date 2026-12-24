@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { use, useState } from "react";
 import { useRouteLoaderData } from "react-router";
 import type { Post } from "../data/types";
 import { Card } from "../components/ui/Card";
 
 export function Category() {
-  const { posts } = useRouteLoaderData("root") as { posts: Post[] };
+  const rootData = useRouteLoaderData("root") as { posts: Promise<Post[]> };
+  const posts = use(rootData.posts);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
 
   // Extract unique categories from posts, filtering out empty ones, and keeping "All" at the start

@@ -7,7 +7,7 @@ import Search, { searchLoader, searchAction } from "./routes/Search";
 import Home, { PagePostsloader } from "./routes/Home";
 import Login from "./routes/auth/login";
 import Signin from "./routes/auth/signup";
-import RootLayout, { authMiddleware, initialLoader } from "./routes/RootLayout";
+import RootLayout, { authMiddleware, initialLoader, RootFallback } from "./routes/RootLayout";
 import ErrorPage from "./routes/Error";
 import About from "./routes/About";
 import PostPage from "./routes/PostPage";
@@ -27,6 +27,7 @@ const router = createBrowserRouter(
       loader: initialLoader,
       middleware: [authMiddleware],
       element: <RootLayout />,
+      HydrateFallback: RootFallback,
       errorElement: <ErrorPage />,
       children: [
         {

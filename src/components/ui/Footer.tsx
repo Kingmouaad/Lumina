@@ -33,7 +33,7 @@ const columns = [
 
 const Footer = () => {
   return (
-    <footer className="bg-[#f5f1ea] pt-14 text-[15px] px-[20%] border-t border-[#e8e2d8]">
+    <footer className="bg-[#f5f1ea] pt-14 text-[15px] px-5 lg:px-[20%] border-t border-[#e8e2d8]">
       <nav className="flex flex-wrap justify-between gap-12 pb-10">
         <div className="max-w-xs">
           <div className="flex items-center gap-3">
