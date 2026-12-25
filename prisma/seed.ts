@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import sharp from "sharp";
 import { db } from "@/server/db";
 import { photoStorage } from "@/server/storage";
+import { coverKey } from "./cover-key";
 import { STORIES, WRITERS } from "./seed-data";
 
 // Safe to run again, and on the live database: it adds what is missing and never deletes or changes anything.
@@ -13,10 +14,12 @@ async function main() {
     skipDuplicates: true,
   });
   for (const { writer, image, publishedAt, ...story } of STORIES) {
-    const key = `${story.id}.webp`;
     const file = await readFile(new URL(`./seed-images/${image}`, import.meta.url));
+    const key = coverKey(file);
+    const post = await db.post.findUnique({ where: { id: story.id }, select: { coverKey: true } });
+    if (post && post.coverKey !== key) continue; // an older or changed cover: see refresh-covers.ts
     if (!(await photoStorage.read(key))) await photoStorage.save(key, file);
-    if (await db.post.findUnique({ where: { id: story.id }, select: { id: true } })) continue;
+    if (post) continue;
     const { width, height } = await sharp(file).metadata();
     const date = new Date(publishedAt);
     await db.post.create({
