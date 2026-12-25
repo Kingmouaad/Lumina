@@ -1,0 +1,10 @@
+{
+  "name": "lumina-photos",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "lumina-photos.benmaltimouaad.com", "custom_domain": true }],
+  "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "lumina-photos" }]
+  // PHOTOS_SECRET is set with: npx wrangler secret put PHOTOS_SECRET
+}

@@ -1,0 +1,176 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// The names and colours are in src/lib/topics.ts
+enum Topic {
+  deen
+  life
+  food
+  ideas
+  travel
+}
+
+model User {
+  id            String   @id
+  name          String
+  email         String   @unique
+  emailVerified Boolean  @default(false)
+  /// The key of the profile photo in photo storage
+  image         String?
+  bio           String   @default("")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  sessions     Session[]
+  accounts     Account[]
+  posts        Post[]
+  photos       Photo[]
+  comments     Comment[]
+  postLikes    PostLike[]
+  commentLikes CommentLike[]
+}
+
+model Post {
+  id           String    @id @default(uuid(7)) @db.Uuid
+  authorId     String
+  topic        Topic
+  title        String    @default("")
+  /// Plain text with a few marks for headings, quotes, lists and photos. See src/lib/markup.ts
+  body         String    @default("")
+  coverKey     String?
+  coverAlt     String    @default("")
+  coverCaption String    @default("")
+  /// Null while the story is a draft. Only its author can see a draft.
+  publishedAt  DateTime?
+  views        Int       @default(0)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  author   User       @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  photos   Photo[]
+  comments Comment[]
+  likes    PostLike[]
+
+  @@index([publishedAt(sort: Desc), id])
+  @@index([topic, publishedAt(sort: Desc)])
+  @@index([authorId, updatedAt(sort: Desc)])
+}
+
+/// A photo in a story: the cover or one inside the text.
+model Photo {
+  /// The file name in photo storage, made by the server
+  key       String   @id
+  ownerId   String
+  /// Null between the upload and the first save that uses the photo
+  postId    String?  @db.Uuid
+  width     Int
+  height    Int
+  createdAt DateTime @default(now())
+
+  owner User  @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  post  Post? @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId])
+  @@index([postId])
+}
+
+model Comment {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  postId    String   @db.Uuid
+  authorId  String
+  body      String
+  createdAt DateTime @default(now())
+
+  post   Post          @relation(fields: [postId], references: [id], onDelete: Cascade)
+  author User          @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  likes  CommentLike[]
+
+  @@index([postId, createdAt])
+  @@index([authorId])
+}
+
+model PostLike {
+  userId    String
+  postId    String   @db.Uuid
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@id([userId, postId])
+  @@index([postId])
+}
+
+model CommentLike {
+  userId    String
+  commentId String   @db.Uuid
+  createdAt DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  comment Comment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@id([userId, commentId])
+  @@index([commentId])
+}
+
+// ── Better Auth tables ──────────────────────────────────────────────────────
+
+model Session {
+  id        String   @id
+  token     String   @unique
+  userId    String
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+}
+
+/// Tries per address or per member. Better Auth uses it for sign-in, src/server/rate-limit.ts for writes.
+model RateLimit {
+  id          String @id
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+}
