@@ -7,6 +7,8 @@ import { TOPICS } from "@/lib/topics";
 /** The day in five skies. When the page below has the same colour, its cell runs into the page like a tab. */
 export function TopicStrip() {
   const pathname = usePathname();
+  // The writing page has its own row of topics, to choose from.
+  if (pathname.startsWith("/write")) return null;
   return (
     <nav aria-label="Topics" className="grid grid-cols-5">
       {TOPICS.map(({ slug, name }) => (

@@ -93,9 +93,24 @@ export function Editor({ id: firstId, story: firstStory, published, photos: firs
     const warn = (event: BeforeUnloadEvent) => {
       if (latest.current !== saved.current) event.preventDefault();
     };
+    // Links inside the site do not reload the page, so the browser does not ask for them.
+    const ask = (event: MouseEvent) => {
+      if (!published || latest.current === saved.current || !(event.target as Element).closest("a:not([target])")) return;
+      if (!window.confirm("Leave without updating the story? Your changes will be lost.")) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    };
     window.addEventListener("beforeunload", warn);
-    return () => window.removeEventListener("beforeunload", warn);
-  }, []);
+    document.addEventListener("click", ask, true);
+    return () => {
+      window.removeEventListener("beforeunload", warn);
+      document.removeEventListener("click", ask, true);
+      // Leaving before the timer ran: save the last words of a draft.
+      const { title, body, coverKey } = latest.current;
+      if (!published && (id.current || title.trim() || body.trim() || coverKey)) save(false);
+    };
+  }, [published, save]);
 
   async function publish() {
     setLeaving(true);
@@ -151,7 +166,7 @@ export function Editor({ id: firstId, story: firstStory, published, photos: firs
   };
 
   const words = countWords(plainText(story.body));
-  const tool = "min-h-11 px-2.5 text-[15px] hover:text-link hover:underline hover:underline-offset-4 disabled:opacity-50";
+  const tool = "min-h-11 px-1.5 text-[15px] sm:px-2.5 hover:text-link hover:underline hover:underline-offset-4 disabled:opacity-50";
   const cover = photos.find((photo) => photo.key === story.coverKey);
   const status = uploading ? "Uploading the photo…"
     : state === "saving" ? "Saving…"
@@ -165,10 +180,10 @@ export function Editor({ id: firstId, story: firstStory, published, photos: firs
       {/* The page already has the sky of the chosen topic, as readers will see it. */}
       <div className="field pb-10 md:pb-14">
         <div className="wrap pt-6">
-          <fieldset className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <fieldset className="flex flex-wrap items-center gap-x-1 gap-y-1 max-sm:-mx-2 sm:gap-x-2">
             <legend className="sr-only">Topic</legend>
             {TOPICS.map(({ slug, name }) => (
-              <label key={slug} className="flex min-h-11 items-center px-3 text-[15px] underline-offset-4 hover:underline has-checked:bg-on-field has-checked:font-medium has-checked:text-field has-focus-visible:outline-3">
+              <label key={slug} className="flex min-h-11 items-center px-2 text-[15px] underline-offset-4 sm:px-3 hover:underline has-checked:bg-on-field has-checked:font-medium has-checked:text-field has-focus-visible:outline-3">
                 <input type="radio" name="topic" checked={story.topic === slug} onChange={() => change({ topic: slug })} className="sr-only" />
                 {name}
               </label>
@@ -248,7 +263,7 @@ export function Editor({ id: firstId, story: firstStory, published, photos: firs
             story.body.trim() ? <StoryBody body={story.body} photos={photos} short={words < SHORT} /> : <p className="text-soft">Nothing written yet.</p>
           ) : (
             <>
-              <div role="toolbar" aria-label="Formatting" className="-mx-2.5 mb-3 flex flex-wrap border-b border-line pb-1">
+              <div role="toolbar" aria-label="Formatting" className="-mx-1.5 mb-3 sm:-mx-2.5 flex flex-wrap border-b border-line pb-1">
                 <button type="button" className={tool} onClick={() => lines("## ")}>Heading</button>
                 <button type="button" className={tool} onClick={() => lines("> ")}>Quote</button>
                 <button type="button" className={tool} onClick={() => lines("- ")}>List</button>
@@ -271,7 +286,7 @@ export function Editor({ id: firstId, story: firstStory, published, photos: firs
             </>
           )}
           <p className="mt-6 border-t border-line pt-4 text-[15px] text-soft">
-            {words.toLocaleString("en")} words, {minutesToRead(words)} min read. <Link href="/help" className="link">How to format a story</Link>
+            {words.toLocaleString("en")} words{words > 0 && `, ${minutesToRead(words)} min read`}. <Link href="/help" target="_blank" className="link">How to format a story</Link>
           </p>
         </div>
       </div>

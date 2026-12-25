@@ -56,7 +56,7 @@ export default async function StoryPage({ params }: PageProps<"/post/[id]">) {
 
       <article data-topic={story.topic}>
         <header className={`field ${hasCover ? "pb-24 md:pb-56" : "pb-12 md:pb-20"}`}>
-          <div className="wrap pt-10 md:pt-20">
+          <div className="wrap pt-10 md:pt-20" dir={langOf(story.title) === "ar" ? "rtl" : undefined}>
             <h1 dir="auto" lang={langOf(story.title)} className="title max-w-[17ch] text-[clamp(44px,8.2vw,128px)]">
               <StoryTitle title={story.title || "Untitled"} />
             </h1>
