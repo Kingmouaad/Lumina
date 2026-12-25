@@ -1,4 +1,4 @@
-// The stories that were on the first version of Lumina, word for word.
+// The stories that were on the first version of Lumina, word for word. The covers are new: pictures made with AI.
 import type { Topic } from "../src/lib/topics";
 
 export const WRITERS = [
@@ -20,7 +20,7 @@ export const STORIES: SeedStory[] = [
     topic: "food",
     image: "healthy-breakfast-ideas.webp",
     title: "Healthy Breakfast Ideas",
-    coverAlt: "Bowls of berries, yogurt and avocado on a white wooden table",
+    coverAlt: "A clay bowl of oats with figs, orange and walnuts on a white window ledge in the morning sun",
     publishedAt: "2026-08-09T13:46:47.766656+00:00",
     body: "Start your day with energy by incorporating oats, fresh fruits, and nuts into your breakfast. A healthy meal sets the tone for the day."
   },
@@ -30,7 +30,7 @@ export const STORIES: SeedStory[] = [
     topic: "food",
     image: "best-moroccan-tagine.webp",
     title: "Best Moroccan Tagine",
-    coverAlt: "A vegetable tagine in a painted clay dish, seen from above",
+    coverAlt: "An open clay tagine of lamb and olives steaming over charcoal in a dark kitchen",
     publishedAt: "2026-08-09T13:46:47.766656+00:00",
     body: "The secret to a perfect Tagine lies in the slow cooking process and a well-balanced blend of spices like turmeric, cumin, and ginger."
   },
@@ -40,7 +40,7 @@ export const STORIES: SeedStory[] = [
     topic: "life",
     image: "the-art-of-minimalism.webp",
     title: "The Art of Minimalism",
-    coverAlt: "A black desk lamp against a plain green wall",
+    coverAlt: "One wooden chair in an empty white room, with the light of a window on the wall",
     publishedAt: "2026-08-09T13:46:47.766656+00:00",
     body: "Living with less can bring more joy. It allows us to focus on experiences and relationships rather than material possessions."
   },
@@ -50,7 +50,7 @@ export const STORIES: SeedStory[] = [
     topic: "life",
     image: "finding-balance.webp",
     title: "Finding Balance",
-    coverAlt: "A person with open arms in front of the rising sun",
+    coverAlt: "A man on a white rooftop terrace looks out to sea, his closed laptop and sandals on the floor behind him",
     publishedAt: "2026-08-09T13:46:47.766656+00:00",
     body: "Balancing work and life is crucial for mental and physical well-being. Set boundaries and prioritize self-care to avoid burnout."
   },
@@ -60,7 +60,7 @@ export const STORIES: SeedStory[] = [
     topic: "deen",
     image: "fasting-in-ramadan.webp",
     title: "Fasting in Ramadan",
-    coverAlt: "Dates, figs and a lit lantern on a terrace table at sunset",
+    coverAlt: "A plate of dates and a glass of milk on a windowsill, as the sun goes down behind a town and its minaret",
     publishedAt: "2026-08-09T13:46:47.766656+00:00",
     body: "Ramadan is a month of reflection, spiritual growth, and increased devotion. It teaches us patience, empathy, and gratitude."
   },
@@ -70,7 +70,7 @@ export const STORIES: SeedStory[] = [
     topic: "deen",
     image: "the-importance-of-prayer.webp",
     title: "The Importance of Prayer",
-    coverAlt: "A blue Quran with silver lettering on a dark table",
+    coverAlt: "A man in white, seen from behind, sits in prayer between long rows of white arches, beside a beam of sunlight",
     publishedAt: "2026-08-09T13:46:47.766656+00:00",
     body: "Prayer is the pillar of religion and a direct connection to our Creator. It helps us maintain focus and tranquility throughout our busy days."
   },
@@ -80,7 +80,7 @@ export const STORIES: SeedStory[] = [
     topic: "deen",
     image: "cultivating-barakah-daily-habits.webp",
     title: "Cultivating Barakah: How Intentional Habits Transform Daily Labor",
-    coverAlt: "A man in a dark suit fastening his jacket in front of a staircase",
+    coverAlt: "An old carpenter planes a piece of wood in his workshop, in the first sun from the open door",
     publishedAt: "2026-08-11T14:57:25.111916+00:00",
     body: "In modern economics, productivity is calculated as output divided by time. In Islamic tradition, however, there exists a metaphysical multiplier: Barakah—divine blessing that allows a small amount of time or effort to yield an abundance of goodness.\n\nBarakah is not passive; it is attracted through specific intentional practices: starting the morning early after Fajr, keeping clean business transactions, practicing radical gratitude (Shukr), and maintaining truthfulness in speech.\n\nWhen we shift our paradigm from frantic hustle to seeking Barakah, work ceases to be an exhausting grind. Even modest achievements become deeply meaningful, and our time stretches with peace."
   },
@@ -90,7 +90,7 @@ export const STORIES: SeedStory[] = [
     topic: "travel",
     image: "ghardaia-and-the-mzab-lessons-in-urban-harmony.webp",
     title: "Ghardaïa and the M'zab: Lessons in Urban Harmony from the Algerian Desert",
-    coverAlt: "The tops of pine trees in thick mist",
+    coverAlt: "A desert town of ochre and white cube houses climbs a hill to its tall minaret, above dark palm trees",
     publishedAt: "2026-08-13T14:57:25.111916+00:00",
     body: "Nearly a thousand years ago, the Mozabite people built five fortified hilltop cities in the arid limestone valleys of northern Sahara. Recognized by UNESCO and studied by modern architects like Le Corbusier, the pentapolis of the M'zab represents one of the world's purest examples of egalitarian, climate-responsive design.\n\nEvery house is built to identical modest proportions so no neighbor casts an unwanted shadow over another. Narrow winding alleys catch the cool night air and channel natural drafts through mud-brick arcades.\n\nIn Ghardaïa, sustainability was not an environmental buzzword; it was a daily spiritual discipline. Water was distributed through sophisticated subterranean channels where every palm tree had an assigned share of rain. Walking these earthen streets teaches us that the best solutions to our future are often buried in our heritage."
   },
@@ -100,7 +100,7 @@ export const STORIES: SeedStory[] = [
     topic: "food",
     image: "makroudh-orange-blossom-and-mint.webp",
     title: "Makroudh, Orange Blossom and Mint: The Sacred Geometry of Algerian Pastry",
-    coverAlt: "A brass tray of makroudh covered in sesame, next to a glass of mint tea",
+    coverAlt: "Rows of diamond-shaped makroudh on a copper tray, around a glass of mint tea and orange blossoms",
     publishedAt: "2026-08-15T14:57:25.111916+00:00",
     body: "To watch a master baker shape Makroudh in the desert oasis of Ghardaïa or the historic ovens of Tlemcen is to witness sacred geometry applied to dough.\n\nCoarse semolina is bound with clarified butter, scented with orange blossom water distilled during the brief spring flowering, and stuffed with a fragrant paste of Deglet Nour dates and crushed cloves. Diamond-shaped scores are carved into each piece before it is fried to a golden hue and plunged directly into warm honey.\n\nServed alongside a freshly brewed glass of mint tea poured from a height to create a crown of foam, Makroudh is not a mere dessert. It is an emblem of hospitality that has welcomed travelers across the Sahara for centuries."
   },
@@ -110,7 +110,7 @@ export const STORIES: SeedStory[] = [
     topic: "life",
     image: "timeless-wisdom-of-mediterranean-courtyards.webp",
     title: "The Timeless Wisdom of Mediterranean Courtyards: Shaded Stillness and Light",
-    coverAlt: "A quiet white room with a plant, a dark sofa and a lamp",
+    coverAlt: "A courtyard seen through a dark arch, with an orange tree, a marble fountain and tiled walls",
     publishedAt: "2026-08-16T14:57:25.111916+00:00",
     body: "Walk through the Casbah of Algiers, the riads of Marrakech, or the historic villas of Andalusia, and you will notice an architectural philosophy completely opposite to modern building trends: introverted design.\n\nThe traditional courtyard home turns its back on the chaotic street, offering blind whitewashed walls to the outside world, while opening up its entire heart to a central open-air patio filled with orange trees, jasmine, and tiled fountains. Here, temperature regulates naturally through microclimates of shade and breeze.\n\nMore than an engineering marvel, the courtyard is a metaphor for how we ought to live. In our personal lives, we often expose everything to the outside world while neglecting our interior sanctuary. Rebuilding our inner courtyard means creating mental boundaries: spaces where quiet thoughts can grow undisturbed beneath the open sky."
   },
@@ -120,7 +120,7 @@ export const STORIES: SeedStory[] = [
     topic: "deen",
     image: "the-architecture-of-night-prayer.webp",
     title: "The Architecture of Night Prayer: Finding Stillness in an Overstimulated World",
-    coverAlt: "The white domes of a mosque at dusk, reflected in water",
+    coverAlt: "A man, seen from behind, stands on a prayer rug at an open window under a thin moon, a small lamp on the floor",
     publishedAt: "2026-08-18T14:57:25.111916+00:00",
     body: "There is a quiet hour before dawn when the noise of the digital world finally recedes into darkness. It is during this stillness that the practice of Qiyam al-Layl (the night prayer) offers a profound psychological and spiritual sanctuary.\n\nIn a modern culture dominated by relentless notifications and the pressure of constant productivity, standing in silent contemplation in the dark hours provides something rare: undistracted presence before the Creator. The prostration at 4:00 AM carries no performance, no audience, and no vanity. It is an intimate dialogue where words unspoken during the day find gentle release.\n\nWhen we reclaim the quiet of the night, we restore balance to our waking hours. The heart leaves the prayer mat anchored, ready to navigate the turbulence of daily life with clarity, gratitude, and unshakeable serenity."
   },
@@ -130,7 +130,7 @@ export const STORIES: SeedStory[] = [
     topic: "food",
     image: "the-alchemy-of-algerian-gastronomy.webp",
     title: "The Alchemy of Algerian Gastronomy: From Friday Couscous to Fragrant Rechta",
-    coverAlt: "A clay dish of couscous with lamb, chickpeas and vegetables on a wooden table",
+    coverAlt: "A large clay dish of couscous with lamb, zucchini, carrots and chickpeas steams in the sunlight of an old kitchen",
     publishedAt: "2026-08-20T14:57:25.111916+00:00",
     body: "In every Algerian household, Friday possesses its own distinctive rhythm and aroma. Long before the midday prayer calls echo across the white rooftops of Algiers or the historic alleys of Constantine, the kitchen comes alive with the hiss of steam rising from the kiskas.\n\nAlgerian cuisine is not merely food; it is an enduring conversation between Berber heritage, Ottoman subtlety, Andalusian grace, and French colonial nuance. Consider the venerated Couscous: rolled by hand from durum semolina, rubbed with fresh olive oil, and steamed three distinct times until each grain separates like morning dew. In the central plains, it is graced with tender lamb, zucchini, and chickpeas in a fragrant red tomato broth. In the Kabyle mountains, it is dressed with wild mountain herbs, dried fava beans, and cold pressed oil from ancient groves.\n\nAnd then there is Rechta: delicate handmade noodles rolled paper-thin, steamed until silky, and crowned with sweet white turnips, tender chicken, and a pinch of cinnamon that perfumes the entire room. To eat in Algeria is to be welcomed into an ancient genealogy of hospitality—where a meal is never hurried, and every plate tells a story of survival, celebration, and familial love."
   }
