@@ -166,7 +166,7 @@ export function Editor({ id: firstId, story: firstStory, published, photos: firs
   };
 
   const words = countWords(plainText(story.body));
-  const tool = "min-h-11 px-1.5 text-[15px] sm:px-2.5 hover:text-link hover:underline hover:underline-offset-4 disabled:opacity-50";
+  const tool = "min-h-11 px-1.5 text-[15px] sm:px-2.5 hover:underline hover:underline hover:underline-offset-4 disabled:opacity-50";
   const cover = photos.find((photo) => photo.key === story.coverKey);
   const status = uploading ? "Uploading the photo…"
     : state === "saving" ? "Saving…"
@@ -175,15 +175,15 @@ export function Editor({ id: firstId, story: firstStory, published, photos: firs
   const setCover = (photo: PhotoSize) => change({ coverKey: photo.key, coverAlt: "", coverCaption: "" });
 
   return (
-    <div data-topic={story.topic}>
+    <div>
       <h1 className="sr-only">Write a story</h1>
-      {/* The page already has the sky of the chosen topic, as readers will see it. */}
-      <div className="field pb-10 md:pb-14">
+      {/* The title is as big here as readers will see it. */}
+      <div className="pb-8 md:pb-10">
         <div className="wrap pt-6">
           <fieldset className="flex flex-wrap items-center gap-x-1 gap-y-1 max-sm:-mx-2 sm:gap-x-2">
             <legend className="sr-only">Topic</legend>
             {TOPICS.map(({ slug, name }) => (
-              <label key={slug} className="flex min-h-11 items-center px-2 text-[15px] underline-offset-4 sm:px-3 hover:underline has-checked:bg-on-field has-checked:font-medium has-checked:text-field has-focus-visible:outline-3">
+              <label key={slug} className="flex min-h-11 items-center px-2 text-[15px] underline-offset-4 sm:px-3 hover:underline has-checked:bg-ink has-checked:font-semibold has-checked:text-white has-focus-visible:outline-3">
                 <input type="radio" name="topic" checked={story.topic === slug} onChange={() => change({ topic: slug })} className="sr-only" />
                 {name}
               </label>
@@ -191,7 +191,7 @@ export function Editor({ id: firstId, story: firstStory, published, photos: firs
           </fieldset>
           <div className="mt-8 md:mt-12">
             {preview ? (
-              <p dir="auto" className="title max-w-[17ch] text-[clamp(40px,7vw,104px)]"><StoryTitle title={story.title || "Untitled"} /></p>
+              <p dir="auto" className="title max-w-[17ch] text-[clamp(60px,10vw,180px)]"><StoryTitle title={story.title || "Untitled"} /></p>
             ) : (
               <textarea
                 aria-label="Title" dir="auto" rows={1} maxLength={MAX_TITLE} value={story.title} placeholder="Title"
@@ -201,14 +201,14 @@ export function Editor({ id: firstId, story: firstStory, published, photos: firs
                   event.preventDefault();
                   text.current?.focus();
                 }}
-                className="title field-sizing-content block w-full resize-none bg-transparent text-[clamp(40px,7vw,104px)] placeholder:text-current placeholder:opacity-60"
+                className="title field-sizing-content block w-full resize-none bg-transparent text-[clamp(60px,10vw,180px)] placeholder:text-current placeholder:opacity-60"
               />
             )}
           </div>
         </div>
       </div>
 
-      <div className="sticky top-0 z-20 border-b border-line bg-white">
+      <div className="sticky top-0 z-20 md:top-[68px] border-y border-line bg-white">
         <div className="wrap flex flex-wrap items-center gap-x-3 gap-y-2 py-2.5">
           <p role="status" className="me-auto text-[15px]">{status}</p>
           <button type="button" aria-pressed={preview} onClick={() => setPreview(!preview)} className="btn btn-line">{preview ? "Edit" : "Preview"}</button>
@@ -238,7 +238,7 @@ export function Editor({ id: firstId, story: firstStory, published, photos: firs
                     <input id="cover-caption" dir="auto" maxLength={MAX_CAPTION} value={story.coverCaption} onChange={(event) => change({ coverCaption: event.target.value })} className="input" />
                   </div>
                   <div className="flex gap-3 sm:col-span-2">
-                    <label className="btn btn-line has-focus-visible:outline-3 has-focus-visible:outline-link">Change photo<PhotoInput disabled={uploading} onPick={(file) => upload(file, setCover)} /></label>
+                    <label className="btn btn-line has-focus-visible:outline-3 has-focus-visible:outline-ink">Change photo<PhotoInput disabled={uploading} onPick={(file) => upload(file, setCover)} /></label>
                     <button type="button" onClick={() => change({ coverKey: null, coverAlt: "", coverCaption: "" })} className="btn btn-line">Remove</button>
                   </div>
                 </div>
@@ -251,7 +251,7 @@ export function Editor({ id: firstId, story: firstStory, published, photos: firs
                 event.preventDefault();
                 upload(event.dataTransfer.files[0], setCover);
               }}
-              className="photo photo-small mb-8 flex min-h-28 flex-col justify-center px-6 py-5 hover:text-link has-focus-visible:outline-3 has-focus-visible:outline-link"
+              className="photo mb-8 flex min-h-28 flex-col justify-center px-6 py-5 hover:underline has-focus-visible:outline-3 has-focus-visible:outline-ink"
             >
               <span className="text-[17px] font-medium">Add a cover photo</span>
               <span className="text-[15px] text-soft">Choose one or drop it here. JPEG, PNG or WebP.</span>
@@ -270,7 +270,7 @@ export function Editor({ id: firstId, story: firstStory, published, photos: firs
                 <button type="button" className={`${tool} font-semibold`} onClick={() => around("**", "**", "bold words")}>Bold</button>
                 <button type="button" className={`${tool} font-read italic`} onClick={() => around("*", "*", "italic words")}>Italic</button>
                 <button type="button" className={tool} onClick={() => around("[", "](https://)", "link words")}>Link</button>
-                <label className={`${tool} flex items-center has-focus-visible:outline-3 has-focus-visible:outline-link`}>Photo<PhotoInput disabled={uploading} onPick={(file) => upload(file, setPlacing)} /></label>
+                <label className={`${tool} flex items-center has-focus-visible:outline-3 has-focus-visible:outline-ink`}>Photo<PhotoInput disabled={uploading} onPick={(file) => upload(file, setPlacing)} /></label>
               </div>
               <textarea
                 ref={text} aria-label="Story" dir="auto" value={story.body} placeholder="Write your story. Leave an empty line between paragraphs."

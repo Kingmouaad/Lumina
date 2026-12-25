@@ -4,20 +4,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { TOPICS } from "@/lib/topics";
 
-/** The day in five skies. When the page below has the same colour, its cell runs into the page like a tab. */
-export function TopicStrip() {
+export function TopicNav({ className = "" }: { className?: string }) {
   const pathname = usePathname();
   // The writing page has its own row of topics, to choose from.
   if (pathname.startsWith("/write")) return null;
   return (
-    <nav aria-label="Topics" className="grid grid-cols-5">
+    <nav aria-label="Topics" className={`flex justify-between ${className}`}>
       {TOPICS.map(({ slug, name }) => (
         <Link
           key={slug}
           href={`/stories/${slug}`}
-          data-topic={slug}
           aria-current={pathname === `/stories/${slug}` ? "page" : undefined}
-          className="field flex min-h-12 items-center justify-center text-[15px] font-medium hover:underline hover:underline-offset-4 focus-visible:-outline-offset-4 aria-[current]:underline aria-[current]:underline-offset-4"
+          className="flex min-h-11 items-center px-2 text-[15px] font-semibold decoration-light decoration-[3px] underline-offset-[7px] hover:underline aria-[current]:underline md:px-3.5"
         >
           {name}
         </Link>

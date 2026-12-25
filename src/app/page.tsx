@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { CoverPhoto, Empty, langOf, StoryMeta, StoryRow, StoryTitle } from "@/components/story";
+import { CoverPhoto, Empty, langOf, StoryMeta, StoryTitle, StoryWall } from "@/components/story";
 import { SHORT } from "@/lib/limits";
-import { topicName } from "@/lib/topics";
+import { TOPICS, topicName } from "@/lib/topics";
 import { listStories } from "@/server/posts";
 
 export default async function Home() {
@@ -16,79 +16,86 @@ export default async function Home() {
     );
   }
   const rest = stories.filter((story) => story !== lead);
-  const [second, third, ...long] = rest.filter((story) => story.words >= SHORT);
+  const [second, ...long] = rest.filter((story) => story.words >= SHORT);
   const short = rest.filter((story) => story.words < SHORT);
 
   return (
     <>
       <h1 className="sr-only">Lumina</h1>
 
-      {/* The newest long story, under its own sky. The photo hangs out of it. */}
-      <article data-topic={lead.topic} className="field lg:mb-28">
-        <div className="wrap grid gap-x-12 gap-y-8 pt-8 md:pt-14 lg:grid-cols-[minmax(0,6fr)_minmax(0,7fr)]">
-          <div className="lg:pb-16">
-            <h2 dir="auto" lang={langOf(lead.title)} className="title text-[clamp(46px,6.6vw,104px)]">
-              <Link href={`/post/${lead.id}`} className="story-link"><StoryTitle title={lead.title} /></Link>
-            </h2>
-            <p dir="auto" className="my-6 line-clamp-4 max-w-[46ch] font-read text-[18px] font-normal leading-relaxed md:text-[20px]">{lead.excerpt}</p>
-            <StoryMeta story={lead} topic={false} />
+      {/* The newest long story. Its photo opens like a window and runs off the page. */}
+      <article className="story-card overflow-hidden pt-5 md:pt-8">
+        <div className="wrap">
+          <h2 dir="auto" lang={langOf(lead.title)} className="title text-[clamp(72px,14.6vw,280px)] leading-[0.8]">
+            <Link href={`/post/${lead.id}`}><StoryTitle title={lead.title} /></Link>
+          </h2>
+        </div>
+        <div className="mt-7 grid gap-x-6 gap-y-7 md:mt-10 md:grid-cols-12">
+          <div className="px-5 md:col-span-3 md:pe-0 md:ps-[max(2rem,calc(50vw-808px))]">
+            <p dir="auto" className="mb-5 line-clamp-6 font-read text-[18px] leading-relaxed">{lead.excerpt}</p>
+            <StoryMeta story={lead} />
           </div>
-          <CoverPhoto story={lead} first sizes="(min-width: 1024px) 55vw, 100vw" className="aspect-[4/3] max-lg:-mx-5 max-md:rounded-se-none md:max-lg:-mx-10 lg:-mb-20 lg:-me-10 lg:aspect-auto lg:min-h-[560px]" />
+          <CoverPhoto story={lead} first sizes="(min-width: 768px) 75vw, 100vw" className="opens aspect-[4/5] sm:aspect-[3/2] md:col-span-9" />
         </div>
       </article>
 
-      <div className="wrap">
-        {second && (
-          <section className="grid gap-x-14 gap-y-16 pt-16 lg:grid-cols-12 lg:pt-10">
-            <article data-topic={second.topic} className="lg:col-span-7">
-              <CoverPhoto story={second} sizes="(min-width: 1024px) 60vw, 100vw" className="aspect-[4/3]" />
-              <div className="field relative -mt-16 me-8 px-6 pb-7 pt-6 md:-mt-28 md:me-24 md:px-9 md:pb-9 md:pt-8">
-                <h2 dir="auto" lang={langOf(second.title)} className="title text-[38px] md:text-[56px]">
-                  <Link href={`/post/${second.id}`} className="story-link"><StoryTitle title={second.title} /></Link>
-                </h2>
-                <div className="mt-5"><StoryMeta story={second} /></div>
-              </div>
-            </article>
-            {third && (
-              <article data-topic={third.topic} className="lg:col-span-5 lg:pt-24">
-                <h2 dir="auto" lang={langOf(third.title)} className="title text-[38px] md:text-[56px]">
-                  <Link href={`/post/${third.id}`} className="story-link"><StoryTitle title={third.title} /></Link>
-                </h2>
-                <p dir="auto" className="my-5 line-clamp-5 font-read text-[18px] font-normal leading-relaxed text-soft">{third.excerpt}</p>
-                <StoryMeta story={third} />
-                <CoverPhoto story={third} sizes="(min-width: 1024px) 40vw, 100vw" className="mt-8 aspect-[3/2]" />
-              </article>
-            )}
-          </section>
-        )}
-
-        {long.length > 0 && (
-          <section className="mt-24 grid gap-16 md:mt-32 md:gap-20">
-            {long.map((story) => <StoryRow key={story.id} story={story} />)}
-          </section>
-        )}
-
-        {/* Short ones are read right here, in full. */}
-        {short.length > 0 && (
-          <section className="mt-24 md:mt-32">
-            <h2 className="title mb-10 text-[44px] md:text-[64px]">Short reads</h2>
-            <div className="gap-x-14 md:columns-2 xl:columns-3">
-              {short.map((story, i) => (
-                <article key={story.id} data-topic={story.topic} className="mb-14 break-inside-avoid">
-                  {i % 3 === 0 && <CoverPhoto story={story} sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw" className="photo-small mb-5 aspect-[4/3]" />}
-                  <h3 dir="auto" lang={langOf(story.title)} className="title text-[30px]">
-                    <Link href={`/post/${story.id}`} className="story-link">{story.title}</Link>
-                  </h3>
-                  <p dir="auto" className="mb-3 mt-2 font-read text-[18px] font-normal leading-relaxed">{story.excerpt}</p>
-                  <p className="text-[15px] text-soft">{topicName(story.topic)}</p>
-                </article>
-              ))}
+      {/* The second one fills the screen, in the dark. */}
+      {second && (
+        <article className="story-card night relative mt-24 md:mt-40">
+          <CoverPhoto story={second} sizes="100vw" className="widens h-[88svh] min-h-[560px] bg-ink" />
+          <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 via-black/55 to-transparent pb-8 pt-40 md:pb-12">
+            <div className="wrap flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
+              <h2 dir="auto" lang={langOf(second.title)} className="title max-w-[14ch] text-[clamp(56px,9.4vw,170px)] leading-[0.84]">
+                <Link href={`/post/${second.id}`} className="story-link"><StoryTitle title={second.title} /></Link>
+              </h2>
+              <StoryMeta story={second} />
             </div>
-          </section>
-        )}
+          </div>
+        </article>
+      )}
 
-        {total > stories.length && <Link href="/stories?page=2" className="btn btn-line mt-6">Older stories</Link>}
-      </div>
+      {long.length > 0 && <section aria-label="More stories" className="wrap mt-24 md:mt-40"><StoryWall stories={long} /></section>}
+
+      {/* Five words, each with the photo of its newest story. */}
+      <section className="night topics mt-28 md:mt-44">
+        <div className="wrap relative py-14 md:py-20">
+          <h2 className="mb-6 text-[17px] font-semibold md:mb-8">Read by topic</h2>
+          <ul>
+            {TOPICS.map(({ slug, name }) => {
+              const newest = stories.find((story) => story.topic === slug && story.coverKey);
+              return (
+                <li key={slug}>
+                  <Link href={`/stories/${slug}`} className="title block w-fit pe-[0.3em] text-[clamp(88px,15vw,270px)] leading-[0.86]">{name}</Link>
+                  <div aria-hidden className="peek pointer-events-none absolute inset-y-20 end-8 w-[38%] max-md:hidden">
+                    {newest && <CoverPhoto story={{ ...newest, coverAlt: "" }} sizes="38vw" className="h-full" />}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      {/* Short ones are read right here, in full. */}
+      {short.length > 0 && (
+        <section aria-labelledby="short" className="mt-24 md:mt-40">
+          <h2 id="short" className="wrap title mb-8 text-[64px] md:mb-12 md:text-[clamp(80px,9vw,160px)]">Short reads</h2>
+          <ul tabIndex={0} aria-labelledby="short" className="flex snap-x gap-5 overflow-x-auto scroll-ps-5 px-5 pb-6 md:gap-6 md:scroll-ps-8 md:px-8">
+            {short.map((story) => (
+              <li key={story.id} className="story-card w-[min(78vw,360px)] flex-none snap-start">
+                <CoverPhoto story={story} sizes="360px" className="aspect-[4/5]" />
+                <h3 dir="auto" lang={langOf(story.title)} className="title mt-4 text-[42px]">
+                  <Link href={`/post/${story.id}`} className="story-link">{story.title}</Link>
+                </h3>
+                <p dir="auto" className="mb-3 mt-3 font-read text-[17px] leading-relaxed">{story.excerpt}</p>
+                <p className="text-[15px] text-soft">{topicName(story.topic)}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {total > stories.length && <div className="wrap mt-12"><Link href="/stories?page=2" className="btn btn-line">Older stories</Link></div>}
     </>
   );
 }

@@ -16,7 +16,7 @@ export default async function Search({ searchParams }: PageProps<"/search">) {
   const found = q ? await listStories({ q }, { page }) : null;
   return (
     <div className="wrap pt-10 md:pt-16">
-      <h1 className="title text-[44px] md:text-[64px]">Search</h1>
+      <h1 className="title text-[72px] md:text-[clamp(96px,11vw,200px)]">Search</h1>
       <Form action="/search" role="search" className="mt-6 flex max-w-2xl gap-2">
         <label htmlFor="q" className="sr-only">Words to look for</label>
         <input key={q} id="q" name="q" type="search" dir="auto" defaultValue={q} maxLength={MAX_SEARCH} placeholder="Couscous, Ghardaïa, a writer’s name" className="input" />

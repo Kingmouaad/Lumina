@@ -29,7 +29,7 @@ export function Comments({ postId, comments, user }: { postId: string; comments:
 
   return (
     <section aria-labelledby="comments" className="mt-20">
-      <h2 id="comments" className="title text-[38px]">Comments</h2>
+      <h2 id="comments" className="title text-[56px]">Comments</h2>
       {user ? (
         <form ref={form} onSubmit={submit} className="mt-5">
           <label htmlFor="comment" className="label">Your comment</label>

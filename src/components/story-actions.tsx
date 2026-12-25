@@ -8,7 +8,7 @@ import { ConfirmButton } from "./confirm-button";
 export function StoryActions({ id, title, published }: { id: string; title: string; published: boolean }) {
   const [error, setError] = useState("");
   const [busy, startTransition] = useTransition();
-  const action = "min-h-11 underline-offset-4 hover:text-link hover:underline";
+  const action = "min-h-11 underline-offset-4 hover:underline";
 
   const unpublish = () =>
     startTransition(async () => {

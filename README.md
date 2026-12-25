@@ -289,10 +289,9 @@ does not know Prisma. If the tables change, one file changes, not every page.
 
 ### When two principles disagree
 
-The home page shows the first three stories in three different ways. DRY says: make one `StoryCard` with options for all
-of them. KISS says: write three pieces of markup. Here KISS won, in `src/app/page.tsx`. A card with `big`, `photoBelow` and
-`overlap` options is harder to read than three clear blocks. The lists, which really are the same everywhere, share one
-`StoryRow`.
+The home page shows the first two stories in two different ways. DRY says: make one `StoryCard` with options for both. KISS says: write two pieces of markup. Here KISS won, in `src/app/page.tsx`. A card with `big`, `fullScreen` and
+`dark` options is harder to read than two clear blocks. The lists, which really are the same everywhere, share one
+`StoryTile`.
 
 ## 10. The move away from Supabase
 
@@ -374,9 +373,9 @@ A decision is not "good" or "bad". It fits a situation, and it has a price.
 
 ### 3. Topics are in the code, not in a table
 
-- **Problem.** Five topics, each with its own colour.
+- **Problem.** Five topics, which appear in the menu, on the home page and in the editor.
 - **Options.** A) A table and an admin page. B) An enum and a list in `src/lib/topics.ts`.
-- **Chosen: B.** Each topic has a design, so a new topic needs a developer anyway.
+- **Chosen: B.** They almost never change, and TypeScript can check every use of a name.
 - **It costs.** A new topic needs a migration and a new release.
 - **A is better** when editors add topics alone.
 
@@ -465,34 +464,45 @@ notes help the next developer, who may be you.
 
 ## 13. From an idea to a design
 
-Good design is a chain of reasons. Here is the chain.
+Good design is a chain of reasons. This is the second design of this site, and the first one teaches as much as the second.
 
-1. **Start with the product, not with a style.** Lumina means light. It has five topics.
-2. **Find one idea that joins them.** Light changes during the day. So each topic is one hour: Deen before dawn, Life in the
-   morning, Food at noon, Ideas in the afternoon shade, Travel at dusk.
-3. **Let the idea choose the colours.** They are sky colours, not favourite colours:
+**What went wrong the first time.** Each of the five topics had its own colour: dark blue, light blue, yellow, green, pink. The
+idea sounded good ("each topic is an hour of the sky"), but nobody who opened the page could see it. They saw five loud colours
+that fought with the photos. **An idea that you must explain is not working yet.**
+
+1. **Look at good work, and name what it does.** Before the second design I looked at magazine and blog sites on Awwwards. Do not copy a
+   page. Write down the *reason* it works:
+
+   | Site | What it does | What Lumina took |
+   | --- | --- | --- |
+   | [The Fold](https://thefold.news/) | One narrow serif, enormous, and almost no colour | Titles that fill the screen |
+   | [Julie Cate Christman](https://www.juliecate.com/) | Photos in very different sizes, with a lot of empty space | `StoryWall`: a wide photo beside an upright one |
+   | [Emergence Magazine](https://emergencemagazine.org/) | A photo fills the whole screen, with its title on it | The second story on the home page |
+   | [Aardvark Book Club](https://aardvarkbookclub.com/) | Its list of genres is a wall of huge words | The five topics on black |
+
+2. **Find one idea in the name.** In Latin, *lumina* means "lights", and also "windows". So the logo is an arched window and
+   the light it throws on the floor. Together they make an **L** (`src/components/logo.tsx`). It is two simple shapes, so it still
+   works at 16 pixels.
+3. **Let the idea move.** Photos open like a window (`.opens` and `.widens` in `src/app/globals.css`). It is one movement, used in few
+   places. It stops when someone asks their system for less motion (`prefers-reduced-motion`).
+4. **Use colour like money.** The page is black and white, with one colour:
 
    ```css
    /* src/app/globals.css */
-   [data-topic="deen"] { --field: #1c2263; --on-field: #f1f3ff; } /* before dawn */
-   [data-topic="food"] { --field: #ffcf3f; } /* noon */
+   --light: #ffb700;
    ```
 
-   The dark field also changes its text colour. A colour is never chosen alone: it comes with the text on it.
-4. **Let the idea choose the layout.** The five hours stand in a strip under the header. Open a story, and its colour runs
-   down into the page, like a tab of a folder. You know where you are without reading a label.
-5. **Repeat one shape.** The logo is an L with a quarter of a sun. The same quarter circle is the corner of every photo and
-   button. One shape, used often, makes a page feel like one thing.
-6. **Choose type for a job.** *Rakkas* for titles: it was drawn for Arabic and Latin together, and this site has both. *Literata* for
-   reading: it was made for long texts on screens. *Readex Pro* for buttons and labels, because it is calm.
-7. **Make reading comfortable.** The text column is at most 690 pixels wide. If a line is too long, the eye loses the next
+   It only means light: the logo, the line under a link, how far you have read. The photos bring all the other colours, and
+   nothing fights with them.
+5. **Choose type for a job.** *Imbue* for titles: it is narrow, so a long title can be very big. *Literata* for reading: it was
+   made for long texts on screens. *Schibsted Grotesk* for buttons and labels: it was drawn for a news company. *Noto Naskh* for Arabic.
+6. **Show what matters by size.** The first title is about ten times bigger than its text. If everything is equally big,
+   nothing is important.
+7. **Change the rhythm.** White, black, white, black. A wide photo, then a narrow one. A long page needs surprises, like music.
+8. **Make reading comfortable.** The text column is at most 690 pixels wide. If a line is too long, the eye loses the next
    one. The space between lines is 1.72 times the letter size, and 2 for Arabic, which has marks above and below.
-8. **Show what matters by size.** The first story is very big, two are medium, the rest are a list, and very short ones stand
-   together. If everything is equally big, nothing is important.
-9. **Motion must mean something.** A cover photo lights up once. A small sun crosses the top of the page while you read.
-   Both stop when someone asks their system for less motion (`prefers-reduced-motion`).
-10. **Remove.** No labels over headings, no badges, no shadows. For each thing on the page, ask: "what does the reader lose
-    without it?"
+9. **Remove.** For each thing on the page, ask: "what does the reader lose without it?" The five colours were the biggest thing
+   that could go.
 
 ## 14. Security in plain words
 
@@ -522,9 +532,9 @@ Make a branch first: `git switch -c practise`. Predict what will happen, then tr
 1. **Easy: change a limit.** Let comments have only 500 characters.
    *Start:* `src/lib/limits.ts`. *It works when* a comment of 501 characters is refused, also when you remove `maxLength` from the
    field with the browser tools. *Think:* why did you change only one file?
-2. **Easy: a new colour of the sky.** Change the colour of one topic.
-   *Start:* `src/app/globals.css`. *It works when* the strip, the story page and the editor all change, and the text is still easy
-   to read. *Hint:* look for "contrast checker" and aim for 4.5 or more.
+2. **Easy: another light.** Change the one colour of the site.
+   *Start:* `--light` in `src/app/globals.css`. *It works when* the logo, the links and the reading line all change. *Think:* the light is
+   never used for text on white. Why? *Hint:* look for "contrast checker" and aim for 4.5 or more.
 3. **Easy to medium: break the lock.** In `deleteStory`, remove `authorId: userId` from the `deleteMany` line.
    *Start:* `src/server/posts.ts`. *It works when* `npm run test:db` fails, and you can say which line of the test noticed. Put it back.
 4. **Medium: a horizontal line.** Let `---` alone on a line become a line between two parts of a story.

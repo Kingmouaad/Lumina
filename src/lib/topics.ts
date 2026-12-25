@@ -1,7 +1,3 @@
-/**
- * Lumina means light, so each topic is an hour of the day, in order from before dawn to dusk.
- * The colour of each hour is in globals.css, under [data-topic].
- */
 export const TOPICS = [
   { slug: "deen", name: "Deen" },
   { slug: "life", name: "Life" },

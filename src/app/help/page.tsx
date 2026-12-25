@@ -22,7 +22,7 @@ export default function Help() {
       <p>You can change a published story at any time. Readers see the changes when you press Update story.</p>
       <h2>Formatting</h2>
       <p>The buttons above the text add these marks for you. You can also type them at the start of a line, or around words.</p>
-      <table className="mb-8 w-full text-start font-sans text-base font-light">
+      <table className="mb-8 w-full text-start font-sans text-base">
         <thead className="sr-only"><tr><th>What you type</th><th>What readers see</th></tr></thead>
         <tbody>
           {MARKS.map(([mark, meaning]) => (

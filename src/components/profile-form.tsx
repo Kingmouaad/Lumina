@@ -45,7 +45,7 @@ export function ProfileForm({ name, bio, image, email }: { name: string; bio: st
       <section aria-label="Photo">
         <Avatar name={name} image={image} size={168} />
         <div className="mt-5 flex flex-wrap gap-3">
-          <label className="btn btn-line has-focus-visible:outline-3 has-focus-visible:outline-link">
+          <label className="btn btn-line has-focus-visible:outline-3 has-focus-visible:outline-ink">
             {photoBusy ? "Saving…" : image ? "Change photo" : "Add a photo"}
             <input
               type="file" accept="image/jpeg,image/png,image/webp" disabled={photoBusy} className="sr-only"
