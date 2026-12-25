@@ -2,7 +2,7 @@
 
 A blog for long-form writing: read, search and filter posts, sign in to write, like and comment.
 
-Live: https://lumina-zeta-livid.vercel.app
+Live: https://lumina.benmaltimouaad.com
 
 ## Stack
 
