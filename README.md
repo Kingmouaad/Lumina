@@ -40,6 +40,7 @@ Good to know:
 
 - The first 12 stories come from the first version of the site. Amina Ziani, Yassine Mansouri, Sofia Belkacem and
   Tariq Benali are **invented** writers from that version. Nobody can sign in as them.
+- The covers of these 12 stories are **illustrations made with AI**, not photographs of real places or people.
 - The site sends no email, so there is no "forgot password" yet.
 
 ## 2. Run it on your computer
@@ -347,6 +348,8 @@ RLS is the better choice when several apps, or people with SQL access, use the s
 4. **Write it as code.** `prisma/seed-data.ts` holds the texts and `prisma/seed.ts` adds them. The stories kept their old ids.
 5. **Make it safe to repeat.** The script looks before it adds. You can run it twice and get 12 stories, not 24.
    This is called **idempotent**: doing it again changes nothing.
+   Later the covers changed. `prisma/refresh-covers.ts` gives them to a database that already has the stories. Each picture
+   gets a **new name**, because browsers may keep a photo for a year. It skips a story whose cover someone has changed.
 6. **Keep old links alive.** `next.config.ts` sends `/category?c=food` to `/stories/food`, and `/auth/login` to `/sign-in`.
 
 Try it first on a copy, then on the live database. Here the Neon branch `dev` came first.
